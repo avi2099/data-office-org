@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organisation Structure — Chief Data Officer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04080E;--card:#0A1220;--border:#152030;--text:#C4D4E4;--muted:#3A5068;
+  --dim:#1C2E42;--heading:#EEF6FF;--table-alt:#0A131E70;--detail-bg:#060B12;
+  --cdo:#E8A020;--coe1:#1EA8E8;--coe2:#9B6EF8;--coe3:#1EC88A;
+}
+[data-theme="light"]{
+  --bg:#F0F4F8;--card:#FFFFFF;--border:#CBD5E1;--text:#334155;--muted:#64748B;
+  --dim:#E2E8F0;--heading:#0F172A;--table-alt:#F8FAFC;--detail-bg:#F8FAFC;
+  --cdo:#C27D0A;--coe1:#0B7EC0;--coe2:#7B4FD0;--coe3:#0F9A6A;
+}
+body{background:var(--bg);font-family:'Trebuchet MS',sans-serif;color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+button{font-family:inherit}
+
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.12}
+
+.wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:24px 16px}
+
+/* Theme Toggle */
+.theme-btn{position:fixed;top:14px;right:14px;z-index:100;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;
+  justify-content:center;font-size:18px;transition:all .2s;box-shadow:0 2px 8px #0002}
+.theme-btn:hover{transform:scale(1.1)}
+
+/* Header */
+.header{text-align:center;margin-bottom:26px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--card);
+  border:1px solid color-mix(in srgb,var(--cdo) 27%,transparent);border-radius:30px;padding:5px 20px;margin-bottom:14px}
+.badge-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.badge span{font-size:9.5px;letter-spacing:5px;color:var(--cdo);text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(15px,2.6vw,26px);font-weight:800;letter-spacing:1px;
+  background:linear-gradient(120deg,var(--heading) 0%,var(--cdo) 30%,var(--coe1) 55%,var(--coe2) 75%,var(--coe3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header-sub{margin-top:6px;font-size:10px;color:var(--muted);letter-spacing:3px}
+
+/* Nav Tabs */
+.nav-tabs{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.nav-tab{font-size:9.5px;padding:6px 16px;border-radius:20px;cursor:pointer;letter-spacing:1px;
+  text-transform:uppercase;transition:all .15s;background:transparent}
+
+/* Section Label */
+.label{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.label .ln{flex:1;height:1px}
+.label .ln:first-child{background:linear-gradient(90deg,transparent,var(--dim))}
+.label .ln:last-child{background:linear-gradient(90deg,var(--dim),transparent)}
+.label span{font-size:8.5px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+
+/* CDO Banner */
+.cdo-card{background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--cdo) 4%,var(--card)));
+  border:1px solid color-mix(in srgb,var(--cdo) 30%,transparent);border-radius:14px;padding:18px 24px;
+  margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 0 50px color-mix(in srgb,var(--cdo) 6%,transparent)}
+.cdo-glow{position:absolute;top:0;right:0;width:200px;height:100%;
+  background:radial-gradient(ellipse at right,color-mix(in srgb,var(--cdo) 10%,transparent),transparent);pointer-events:none}
+.cdo-flex{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.cdo-title-wrap .office{font-size:10px;letter-spacing:4px;color:color-mix(in srgb,var(--cdo) 70%,transparent);text-transform:uppercase;margin-bottom:4px}
+.cdo-title-wrap .title{font-size:30px;font-weight:900;letter-spacing:3px;color:var(--cdo);line-height:1}
+.cdo-title-wrap .sub{font-size:11px;color:color-mix(in srgb,var(--cdo) 75%,transparent);letter-spacing:1px;margin-top:3px}
+.cdo-sep{width:1px;align-self:stretch;background:color-mix(in srgb,var(--cdo) 15%,transparent);flex-shrink:0}
+.cdo-section{flex:1;min-width:220px}
+.cdo-section-title{font-size:8.5px;color:var(--muted);letter-spacing:3px;margin-bottom:8px;text-transform:uppercase}
+.cdo-section p{font-size:11.5px;color:var(--text);line-height:1.8}
+.cdo-report{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;margin-bottom:8px}
+.cdo-report-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* Connector */
+.connector-center{display:flex;justify-content:center;margin-bottom:4px;opacity:.45}
+.connector-line{width:1px;height:14px}
+.connector-bar{width:80px;height:1px}
+.coe-connectors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:2px;opacity:.35}
+.coe-connector-item{display:flex;justify-content:center}
+.coe-connector-inner{display:flex;flex-direction:column;align-items:center;gap:2px}
+.coe-connector-inner .line{width:1px;height:10px}
+.coe-connector-inner .arrow{font-size:9px}
+.vs-connectors{display:flex;gap:3px;margin-bottom:8px;opacity:.3}
+.vs-conn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.vs-conn-item .arrow{font-size:8px}
+.vs-conn-item .line{width:1px;height:10px}
+.conn-text{text-align:center;font-size:8.5px;color:var(--muted);letter-spacing:3px;margin:4px 0 6px;text-transform:uppercase}
+
+/* COE Cards */
+.coe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.coe-card{cursor:pointer;border:1px solid var(--border);border-radius:12px;padding:18px 16px;
+  background:var(--card);transition:all .2s;position:relative;overflow:hidden}
+.coe-card .bar{position:absolute;top:0;left:0;right:0;height:2px;display:none}
+.coe-card.active .bar{display:block}
+.coe-head-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.coe-icon{font-size:28px;line-height:1;flex-shrink:0}
+.coe-num{font-size:8.5px;letter-spacing:4px;text-transform:uppercase;margin-bottom:3px;font-weight:700}
+.coe-name{font-size:14px;font-weight:800;color:var(--heading);white-space:pre-line;line-height:1.35}
+.coe-head{font-size:10.5px;color:var(--muted);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--dim)}
+.coe-teams{display:flex;flex-direction:column;gap:5px}
+.coe-team{display:flex;align-items:center;gap:8px;font-size:11px}
+.coe-team-dot{width:4px;height:4px;border-radius:50%;flex-shrink:0}
+.coe-explore{margin-top:12px;font-size:9.5px;text-align:right;opacity:.7}
+
+/* VS Cards */
+.vs-grid{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin-bottom:10px}
+.vs-card{cursor:pointer;border:1px solid var(--border);border-radius:10px;padding:12px 7px 10px;
+  background:var(--card);transition:all .2s;text-align:center;position:relative;overflow:hidden}
+.vs-card .bar{position:absolute;top:0;left:0;right:0;height:2px;display:none}
+.vs-card.active .bar{display:block}
+.vs-icon{font-size:20px;margin-bottom:6px}
+.vs-num{font-size:7.5px;letter-spacing:2px;margin-bottom:4px;text-transform:uppercase;font-weight:700}
+.vs-name{font-size:10px;font-weight:700;color:var(--heading);line-height:1.35;white-space:pre-line}
+.vs-dots{margin-top:10px;display:flex;justify-content:center;gap:3px;flex-wrap:wrap}
+.vs-dot{width:5px;height:5px;border-radius:50%}
+.vs-count{margin-top:6px;font-size:8px;opacity:.5}
+
+/* Dot Legend */
+.dot-legend{display:flex;gap:16px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.dot-legend-item{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)}
+.dot-legend-item span{font-size:8px}
+
+/* Detail Panel */
+.detail{border-radius:14px;background:var(--detail-bg);padding:18px 22px;margin-bottom:16px;
+  border:1px solid transparent;border-left-width:3px;animation:slideUp .2s ease}
+.detail-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.detail-type{font-size:8.5px;letter-spacing:4px;text-transform:uppercase;margin-bottom:3px}
+.detail-name{font-size:18px;font-weight:800;color:var(--heading)}
+.detail-sub{font-size:10.5px;color:var(--muted);margin-top:3px}
+.detail-tabs{display:flex;gap:5px}
+.detail-tab{font-size:9px;padding:5px 12px;border-radius:6px;cursor:pointer;letter-spacing:1px;
+  text-transform:uppercase;transition:all .15s}
+.detail-teams-list{display:flex;flex-direction:column;gap:7px}
+.detail-team-item{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--card);
+  border:1px solid var(--border);border-radius:8px}
+.detail-team-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.detail-team-name{font-size:12px;color:var(--text)}
+.vs-roles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.vs-role-card{padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.vs-role-tag{font-size:8.5px;padding:2px 7px;border-radius:3px;letter-spacing:.5px}
+.vs-role-name{font-size:12px;font-weight:700;color:var(--heading);margin:6px 0 4px}
+.vs-role-note{font-size:10px;color:var(--muted);line-height:1.5}
+.cap-list{display:flex;flex-wrap:wrap;gap:7px}
+.cap-item{padding:7px 14px;border-radius:6px;font-size:11px}
+.kpi-section{margin-top:14px}
+.kpi-title{font-size:8.5px;color:var(--muted);letter-spacing:3px;margin-bottom:7px;text-transform:uppercase}
+.kpi-list{display:flex;flex-wrap:wrap;gap:7px}
+.kpi-item{padding:5px 12px;background:var(--card);border:1px solid var(--border);border-radius:5px;font-size:10.5px;color:var(--muted)}
+.detail-desc{font-size:13px;color:var(--text);line-height:1.85;max-width:900px}
+
+/* Matrix */
+.matrix-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px}
+thead{background:var(--card)}
+th{padding:11px 14px;font-weight:700;border-bottom:1px solid var(--border);text-transform:uppercase;
+  white-space:pre-line;line-height:1.5;font-size:8.5px;min-width:130px}
+th:first-child{text-align:left;color:var(--muted);letter-spacing:2px;min-width:210px}
+th:not(:first-child){text-align:center;letter-spacing:1px}
+td{padding:9px 14px;font-size:11px}
+td:first-child{text-align:left}
+td:not(:first-child){text-align:center}
+tr:nth-child(even){background:var(--table-alt)}
+tr{border-bottom:1px solid var(--dim)}
+.legend-box{margin-top:14px;padding:12px 16px;background:var(--card);border:1px solid var(--dim);border-radius:8px}
+.legend-title{font-size:8.5px;color:var(--muted);letter-spacing:3px;margin-bottom:8px;text-transform:uppercase}
+.legend-items{display:flex;gap:20px;flex-wrap:wrap}
+.legend-item{display:flex;gap:6px;align-items:center;font-size:10px}
+.legend-sym{color:var(--cdo);font-weight:700}
+.legend-desc{color:var(--muted)}
+
+.footer{text-align:center;font-size:8.5px;color:var(--muted);letter-spacing:2.5px;padding-top:14px;margin-top:12px;border-top:1px solid var(--dim)}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1100px){
+  .vs-grid{grid-template-columns:repeat(4,1fr)}
+  .vs-connectors{display:none}
+}
+@media(max-width:900px){
+  .coe-grid{grid-template-columns:1fr}
+  .coe-connectors{display:none}
+  .conn-text{display:none}
+  .connector-center{display:none}
+}
+@media(max-width:600px){
+  .vs-grid{grid-template-columns:repeat(2,1fr)}
+  .cdo-flex{flex-direction:column}
+  .cdo-sep{width:100%;height:1px}
+  .vs-roles-grid{grid-template-columns:1fr}
+  .dot-legend{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge">
+      <div class="badge-dot" style="background:var(--coe1);box-shadow:0 0 6px var(--coe1)"></div>
+      <div class="badge-dot" style="background:var(--coe2);box-shadow:0 0 6px var(--coe2)"></div>
+      <div class="badge-dot" style="background:var(--coe3);box-shadow:0 0 6px var(--coe3)"></div>
+      <span>Data Office · Hybrid Hub &amp; Spoke</span>
+      <div class="badge-dot" style="background:var(--coe3);box-shadow:0 0 6px var(--coe3)"></div>
+      <div class="badge-dot" style="background:var(--coe2);box-shadow:0 0 6px var(--coe2)"></div>
+      <div class="badge-dot" style="background:var(--coe1);box-shadow:0 0 6px var(--coe1)"></div>
+    </div>
+    <h1>Organisation Structure — Chief Data Officer</h1>
+    <p class="header-sub">3 HORIZONTAL COEs (HUB) · 11 VALUE STREAM DATA PRODUCTS (SPOKES)</p>
+    <div class="nav-tabs">
+      <button class="nav-tab" id="navOrg" onclick="switchView('org')"
+        style="border:1px solid var(--cdo);background:color-mix(in srgb,var(--cdo) 12%,transparent);color:var(--cdo)">Org Structure</button>
+      <button class="nav-tab" id="navMatrix" onclick="switchView('matrix')"
+        style="border:1px solid var(--dim);background:transparent;color:var(--muted)">Accountability Matrix</button>
+    </div>
+  </div>
+
+  <!-- ORG VIEW -->
+  <div id="orgView">
+
+    <!-- CDO Banner -->
+    <div class="cdo-card">
+      <div class="cdo-glow"></div>
+      <div class="cdo-flex">
+        <div class="cdo-title-wrap">
+          <div class="office">Office of</div>
+          <div class="title">CDO</div>
+          <div class="sub">Chief Data Officer</div>
+        </div>
+        <div class="cdo-sep"></div>
+        <div class="cdo-section">
+          <div class="cdo-section-title">Direct Reports</div>
+          <div id="cdoReports"></div>
+        </div>
+        <div class="cdo-section">
+          <div class="cdo-section-title">Mandate</div>
+          <p>Own and drive the enterprise data strategy, data product portfolio, governance framework, and AI enablement roadmap across all business verticals.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CDO→COE connector -->
+    <div class="connector-center">
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div class="connector-line" style="background:var(--cdo)"></div>
+        <div class="connector-bar" style="background:linear-gradient(90deg,transparent,var(--cdo),transparent)"></div>
+      </div>
+    </div>
+
+    <!-- COE Section -->
+    <div class="label"><div class="ln"></div><span>Horizontal COEs — The Hub (Shared Services to all 11 Value Streams)</span><div class="ln"></div></div>
+    <div class="coe-grid" id="coeGrid"></div>
+
+    <!-- COE→VS connectors -->
+    <div class="coe-connectors" id="coeConns"></div>
+    <div class="conn-text">COEs provide shared platform · AI / semantics · governance standards to all Value Streams</div>
+    <div class="vs-connectors" id="vsConns"></div>
+
+    <!-- VS Section -->
+    <div class="label"><div class="ln"></div><span>Value Stream Data Products — The Spokes (Federated Domain Teams)</span><div class="ln"></div></div>
+    <div class="vs-grid" id="vsGrid"></div>
+
+    <!-- Dot Legend -->
+    <div class="dot-legend">
+      <div class="dot-legend-item"><span>●</span> Data Product Owner</div>
+      <div class="dot-legend-item"><span>○</span> Data Engineers</div>
+      <div class="dot-legend-item"><span>○</span> Domain Data Steward (embedded from COE 3)</div>
+      <div class="dot-legend-item"><span>○</span> Analytics Translator (embedded from COE 2)</div>
+    </div>
+
+    <!-- Detail Panel -->
+    <div id="detailPanel" style="display:none"></div>
+  </div>
+
+  <!-- MATRIX VIEW -->
+  <div id="matrixView" style="display:none">
+    <div class="label"><div class="ln"></div><span>Accountability Matrix — Who Does What</span><div class="ln"></div></div>
+    <div class="matrix-wrap" id="matrixWrap"></div>
+    <div class="legend-box">
+      <div class="legend-title">Legend</div>
+      <div class="legend-items">
+        <div class="legend-item"><span class="legend-sym">✦ Owns</span><span class="legend-desc">Primary accountable party</span></div>
+        <div class="legend-item"><span class="legend-sym">Consumes</span><span class="legend-desc">Uses the output; no build responsibility</span></div>
+        <div class="legend-item"><span class="legend-sym">Follows</span><span class="legend-desc">Adheres to standards set by owner</span></div>
+        <div class="legend-item"><span class="legend-sym">Enables</span><span class="legend-desc">Provides tooling, infra or support</span></div>
+        <div class="legend-item"><span class="legend-sym">—</span><span class="legend-desc">Not applicable</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">CLICK ANY COE OR VALUE STREAM CARD TO EXPLORE DETAIL · HYBRID HUB &amp; SPOKE · DATA PRODUCT ORIENTATION · DATOM-ALIGNED</div>
+</div>
+
+<script>
+const CDO_REPORTS = [
+  {r:"Head – Data Platform & Engineering",    color:"var(--coe1)"},
+  {r:"Head – Semantic & AI Enablement",       color:"var(--coe2)"},
+  {r:"Head – Enterprise Governance & Quality", color:"var(--coe3)"},
+  {r:"Head – Value Stream Data Products",     color:"var(--cdo)"},
+];
+
+const COES = [
+  {id:"coe1",num:"COE 1",color:"var(--coe1)",icon:"⬡",
+   name:"Data Platform\n& Engineering",
+   head:"Head – Data Platform & Engineering",
+   teams:["Cloud & Lakehouse Architecture","Data Engineering & Pipelines","MLOps & DevSecOps","DataOps & Observability","API & Data Mesh Fabric"],
+   caps:["Enterprise Lakehouse (Bronze / Silver / Gold)","Streaming & Batch ELT Pipelines","Data Mesh Fabric & API Gateway","MLOps CI/CD","DataOps & Pipeline SLA Monitoring","Cloud FinOps & Security Controls"],
+   desc:"Builds and operates the enterprise data infrastructure — the foundational platform on which all Value Stream Data Products and AI models are built. Acts as a shared engineering utility for all 11 Value Streams."},
+  {id:"coe2",num:"COE 2",color:"var(--coe2)",icon:"◈",
+   name:"Semantic & Knowledge Layer\nfor AI Enablement",
+   head:"Head – Semantic & AI Enablement",
+   teams:["Enterprise Ontology & Knowledge Graph","Semantic / Metric Layer","Data Science & AI / ML","GenAI & LLM Enablement","Analytics Engineering & BI","Analytics Translation"],
+   caps:["Enterprise Knowledge Graph & Ontology","Semantic / Metric Layer (dbt Semantic Core)","AI / ML Model Development & Registry","GenAI, LLM & Copilot Enablement","Feature Store & Reusable ML Assets","BI Standards & Self-Serve Analytics","Analytics Translation & Use-Case Prioritisation"],
+   desc:"Creates the enterprise intelligence fabric — shared semantic models, AI/ML capabilities, and knowledge assets consumed by all 11 Value Streams. Ensures consistent KPI definitions, reusable ML features, and trusted AI across the organisation. Analytics Translators from this COE are embedded in each Value Stream."},
+  {id:"coe3",num:"COE 3",color:"var(--coe3)",icon:"◉",
+   name:"Enterprise Governance\n& Quality",
+   head:"Head – Enterprise Governance & Quality",
+   teams:["Data Governance & Policy","Data Quality Management","Data Catalogue & Metadata","Master & Reference Data (MDM)","Data Privacy, Risk & Literacy"],
+   caps:["DATOM Governance Framework","Data Quality Scorecards & SLAs","Data Catalogue & Lineage (Purview)","MDM & Reference Data Management","Data Privacy & Compliance","Data Literacy Programme & Community of Practice"],
+   desc:"The governance backbone and quality guardian of the enterprise data estate. Sets standards, enforces data quality SLAs, and maintains the data catalogue. Domain Data Stewards are embedded in each Value Stream but report dotted-line to this COE."},
+];
+
+const VS_COLORS = ["#F59E0B","#E8402A","#2A7EE8","#1AB87A","#D946EF","#F97316","#06B6D4","#8B5CF6","#10B981","#EAB308","#64748B"];
+
+const VS = [
+  {id:"rm",num:"VS-01",icon:"⛏",color:VS_COLORS[0],name:"Raw\nMaterials",full:"Raw Materials",
+   products:["Ore Quality Intelligence","Raw Material Inventory Optimisation","Vendor Procurement Analytics","Mine-to-Plant Traceability","Blend Optimisation Model"],
+   kpis:["Ore yield","RM cost per tonne","Blend compliance","Procurement cycle time"],
+   desc:"Owns data products spanning ore quality, raw material procurement, blending, and mine-to-plant logistics. Drives AI-led yield optimisation and procurement intelligence."},
+  {id:"ops",num:"VS-02",icon:"🏭",color:VS_COLORS[1],name:"Operations",full:"Operations",
+   products:["Blast Furnace Intelligence","OEE & Yield Analytics","Energy Consumption Optimiser","Predictive Maintenance Engine","Sensor-to-SAP Automation","Process Quality Model"],
+   kpis:["OEE %","Energy per tonne","Unplanned downtime","Defect rate per heat"],
+   desc:"Core manufacturing intelligence — from Level-1 sensor and IoT data through MES to SAP. Covers blast furnace, steel making, rolling, and finishing."},
+  {id:"gsp",num:"VS-03",icon:"🚢",color:VS_COLORS[2],name:"GSP, Supply Chain\n& Logistics",full:"GSP, Supply Chain & Logistics",
+   products:["Demand Forecasting Engine","Inventory Optimisation","Logistics Network Analytics","Extra-to-Order (ETO) Framework","Carrier Performance Scorecard"],
+   kpis:["Forecast accuracy","Inventory cost","On-time delivery","ETO realisation rate"],
+   desc:"End-to-end supply chain intelligence — demand sensing, inventory, logistics, and ETO optimisation. Enables order-level margin management."},
+  {id:"mns",num:"VS-04",icon:"📈",color:VS_COLORS[3],name:"Marketing\n& Sales",full:"Marketing & Sales",
+   products:["Customer 360","Pricing Intelligence Engine","Order Management Analytics","Customer Churn Prediction","Channel Performance Dashboard"],
+   kpis:["Revenue per customer","Price realisation","Customer satisfaction","Order-to-cash cycle"],
+   desc:"Commercial intelligence — customer insights, pricing power, and order management. Enables data-driven account management and revenue optimisation."},
+  {id:"corp",num:"VS-05",icon:"🏛",color:VS_COLORS[4],name:"Corporate Services\n& Functions",full:"Corporate Services & Functions",
+   products:["Executive Leadership Dashboard","Corporate KPI Intelligence","Regulatory Reporting Automation","Benchmarking Intelligence"],
+   kpis:["KPI reporting accuracy","Report generation time","Regulatory compliance","Benchmark coverage"],
+   desc:"Enterprise-level intelligence for leadership, regulatory, and board reporting. Automates management reporting and enables evidence-based executive decision-making."},
+  {id:"fin",num:"VS-06",icon:"💰",color:VS_COLORS[5],name:"Finance",full:"Finance",
+   products:["P&L Analytics","Cost Intelligence & Variance Analysis","Working Capital Optimisation","Treasury & Cash Flow Analytics","Financial Forecasting Engine"],
+   kpis:["Forecast vs actuals","Accounts receivable days","Cost variance","Audit exceptions"],
+   desc:"Financial intelligence across P&L, cost management, treasury, and audit. Enables faster close cycles, tighter cost controls, and forward-looking financial forecasting."},
+  {id:"hrm",num:"VS-07",icon:"👥",color:VS_COLORS[6],name:"HRM",full:"Human Resource Management",
+   products:["Workforce Analytics","Attrition Prediction Model","Skills Taxonomy & Gap Analysis","Recruitment Intelligence","Learning & Development Analytics"],
+   kpis:["Attrition rate","Time-to-hire","Training ROI","Skill gap coverage"],
+   desc:"People intelligence — workforce planning, talent acquisition, skills development, and retention analytics. Enables proactive workforce management."},
+  {id:"shs",num:"VS-08",icon:"🛡",color:VS_COLORS[7],name:"SHS",full:"Safety, Health & Sustainability",
+   products:["Safety Incident Prediction","ESG Reporting Data Product","Carbon Footprint Tracker","Occupational Health Analytics","Environmental Risk Monitor"],
+   kpis:["LTIFR","CO₂ per tonne","Safety near-miss rate","ESG score accuracy"],
+   desc:"Safety, health, and sustainability intelligence. Drives zero-harm culture through predictive safety analytics, carbon tracking, and ESG compliance reporting."},
+  {id:"trd",num:"VS-09",icon:"🔬",color:VS_COLORS[8],name:"Technology\n& R&D",full:"Technology & R&D",
+   products:["R&D Project Intelligence","Innovation Pipeline Analytics","Technology Benchmarking","Digital Twin Data Foundation"],
+   kpis:["R&D ROI","Innovation pipeline velocity","Technology readiness level","IP portfolio growth"],
+   desc:"Technology and innovation intelligence — R&D portfolio analytics, digital twin data foundations, and technology benchmarking. Connects research output to commercial value."},
+  {id:"enp",num:"VS-10",icon:"🏗",color:VS_COLORS[9],name:"Engineering\n& Projects",full:"Engineering & Projects",
+   products:["Capital Project Intelligence","Asset Lifecycle Analytics","Project Cost & Schedule Analytics","Contractor Performance Scorecard"],
+   kpis:["Project cost variance","On-time delivery","Asset utilisation","Engineering change cycle"],
+   desc:"Capital project and asset intelligence — tracking capex performance, asset lifecycle, and contractor management. Enables smarter engineering decisions."},
+  {id:"ss",num:"VS-11",icon:"⚙",color:VS_COLORS[10],name:"Shared\nServices",full:"Shared Services",
+   products:["IT Services Analytics","Procurement Intelligence","Facilities Management Analytics","Shared Services SLA Dashboard"],
+   kpis:["SLA compliance","Cost per service unit","Ticket resolution time","Service satisfaction"],
+   desc:"Shared services intelligence — IT, procurement, facilities, and cross-functional service management. Drives efficiency and SLA compliance across support functions."},
+];
+
+const VS_TEAM_ROLES = [
+  {r:"Data Product Owner",tag:"Core Role",note:"Accountable for data product roadmap, SLAs and business value"},
+  {r:"Data Engineers",tag:"Core Role",note:"Build and maintain domain-specific pipelines and data products"},
+  {r:"Domain Data Steward",tag:"↔ COE 3",note:"Embedded in VS — reports dotted-line to COE 3 for governance"},
+  {r:"Analytics Translator",tag:"↔ COE 2",note:"Embedded from COE 2 — bridges business requirements to AI/data science"},
+];
+
+const MATRIX = [
+  ["Platform Build & Operate","✦ Owns","Consumes","Sets policy","Consumes"],
+  ["Semantic Model & Feature Store","Builds infra","✦ Owns","Sets standards","Consumes"],
+  ["Data Governance Framework","Follows","Follows","✦ Owns","Executes locally"],
+  ["Data Quality SLAs","Enables","Enables","✦ Sets & Audits","Domain accountable"],
+  ["Data Product Build & Ownership","Platform","AI/ML support","Quality gate","✦ Owns & Delivers"],
+  ["Domain Data Stewardship","—","—","Defines framework","✦ Executes"],
+  ["AI / ML Model Development","MLOps infra","✦ Builds & trains","—","Provides requirements"],
+  ["BI & Reporting Standards","—","✦ Owns","—","Consumes & configures"],
+  ["Catalogue, Lineage & Metadata","Tooling","—","✦ Owns","Registers products"],
+  ["Business Use Case Ideation","—","Translators help","—","✦ Originates"],
+];
+
+const MATRIX_HEADERS = [
+  {l:"COE 1\nPlatform & Engg",c:"var(--coe1)"},
+  {l:"COE 2\nSemantic & AI",c:"var(--coe2)"},
+  {l:"COE 3\nGovernance",c:"var(--coe3)"},
+  {l:"VS Teams\n(11 Spokes)",c:"#7A9BB8"},
+];
+const COL_COLORS = ["var(--coe1)","var(--coe2)","var(--coe3)","#7A9BB8"];
+
+let selected = null, currentTab = "teams", currentView = "org";
+
+function toggleTheme(){
+  const t = document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";
+  document.documentElement.setAttribute("data-theme",t);
+  document.getElementById("themeBtn").textContent = t==="light"?"☀️":"🌙";
+  localStorage.setItem("theme",t);
+}
+
+function switchView(v){
+  currentView = v; selected = null;
+  document.getElementById("orgView").style.display = v==="org"?"block":"none";
+  document.getElementById("matrixView").style.display = v==="matrix"?"block":"none";
+  document.getElementById("navOrg").style.cssText = v==="org"
+    ?"border:1px solid var(--cdo);background:color-mix(in srgb,var(--cdo) 12%,transparent);color:var(--cdo)"
+    :"border:1px solid var(--dim);background:transparent;color:var(--muted)";
+  document.getElementById("navMatrix").style.cssText = v==="matrix"
+    ?"border:1px solid var(--cdo);background:color-mix(in srgb,var(--cdo) 12%,transparent);color:var(--cdo)"
+    :"border:1px solid var(--dim);background:transparent;color:var(--muted)";
+  renderCards();
+}
+
+function pick(id){
+  if(selected===id){selected=null;}else{selected=id;currentTab="teams";}
+  renderCards();renderDetail();
+}
+
+function renderCDO(){
+  document.getElementById("cdoReports").innerHTML = CDO_REPORTS.map(d=>
+    `<div class="cdo-report"><div class="cdo-report-dot" style="background:${d.color};box-shadow:0 0 6px ${d.color}"></div><span>${d.r}</span></div>`
+  ).join("");
+}
+
+function renderCards(){
+  // COE
+  document.getElementById("coeGrid").innerHTML = COES.map(coe=>{
+    const on = selected===coe.id;
+    return `<div class="coe-card${on?" active":""}" onclick="pick('${coe.id}')"
+      style="border-color:${on?coe.color:"var(--border)"};background:${on?coe.color.replace(")",",0.05)").replace("var(","color-mix(in srgb,"):"var(--card)"};
+      ${on?"box-shadow:0 0 28px "+coe.color.replace(")",",0.12)").replace("var(","color-mix(in srgb,")+";":""}">
+      <div class="bar" style="background:linear-gradient(90deg,transparent,${coe.color},transparent)"></div>
+      <div class="coe-head-row">
+        <div class="coe-icon" style="color:${coe.color}">${coe.icon}</div>
+        <div>
+          <div class="coe-num" style="color:${coe.color}">${coe.num}</div>
+          <div class="coe-name">${coe.name}</div>
+        </div>
+      </div>
+      <div class="coe-head">${coe.head}</div>
+      <div class="coe-teams">${coe.teams.map(t=>`<div class="coe-team"><div class="coe-team-dot" style="background:${coe.color}"></div>${t}</div>`).join("")}</div>
+      <div class="coe-explore" style="color:${coe.color}">Click to explore →</div>
+    </div>`;
+  }).join("");
+
+  // COE connectors
+  document.getElementById("coeConns").innerHTML = COES.map(c=>
+    `<div class="coe-connector-item"><div class="coe-connector-inner"><div class="line" style="background:${c.color}"></div><div class="arrow" style="color:${c.color}">▼</div></div></div>`
+  ).join("");
+
+  // VS connectors
+  document.getElementById("vsConns").innerHTML = VS.map(v=>
+    `<div class="vs-conn-item"><div class="arrow" style="color:${v.color}">▼</div><div class="line" style="background:${v.color}"></div></div>`
+  ).join("");
+
+  // VS cards
+  document.getElementById("vsGrid").innerHTML = VS.map(vs=>{
+    const on = selected===vs.id;
+    return `<div class="vs-card${on?" active":""}" onclick="pick('${vs.id}')"
+      style="border-color:${on?vs.color:"var(--border)"};background:${on?vs.color+"12":"var(--card)"};
+      ${on?"box-shadow:0 0 16px "+vs.color+"28;":""}">
+      <div class="bar" style="background:${vs.color}"></div>
+      <div class="vs-icon">${vs.icon}</div>
+      <div class="vs-num" style="color:${vs.color}">${vs.num}</div>
+      <div class="vs-name">${vs.name}</div>
+      <div class="vs-dots">
+        <div class="vs-dot" style="background:${vs.color}"></div>
+        <div class="vs-dot" style="background:${vs.color}55"></div>
+        <div class="vs-dot" style="background:${vs.color}55"></div>
+        <div class="vs-dot" style="background:${vs.color}55"></div>
+      </div>
+      <div class="vs-count" style="color:${vs.color}">${vs.products.length} products</div>
+    </div>`;
+  }).join("");
+
+  renderDetail();
+}
+
+function renderDetail(){
+  const panel = document.getElementById("detailPanel");
+  if(!selected){panel.style.display="none";return;}
+  const coe = COES.find(c=>c.id===selected);
+  const vs = VS.find(v=>v.id===selected);
+  const item = coe||vs;
+  if(!item){panel.style.display="none";return;}
+  const col = item.color;
+  const type = coe?`Horizontal COE — ${item.num}`:`Value Stream — ${item.num}`;
+  const tabs = coe
+    ?[{k:"teams",l:"Sub-Teams"},{k:"caps",l:"Capabilities"},{k:"desc",l:"Description"}]
+    :[{k:"teams",l:"Team Structure"},{k:"caps",l:"Data Products"},{k:"desc",l:"Description"}];
+
+  let content = "";
+  if(currentTab==="teams" && coe){
+    content = `<div class="detail-teams-list">${item.teams.map(t=>
+      `<div class="detail-team-item"><div class="detail-team-dot" style="background:${col}"></div><span class="detail-team-name">${t}</span></div>`
+    ).join("")}</div>`;
+  } else if(currentTab==="teams" && vs){
+    content = `<div class="vs-roles-grid">${VS_TEAM_ROLES.map(r=>
+      `<div class="vs-role-card">
+        <div><span class="vs-role-tag" style="background:${col}18;border:1px solid ${col}35;color:${col}">${r.tag}</span></div>
+        <div class="vs-role-name">${r.r}</div>
+        <div class="vs-role-note">${r.note}</div>
+      </div>`
+    ).join("")}</div>`;
+  } else if(currentTab==="caps"){
+    const items = coe?item.caps:item.products;
+    content = `<div class="cap-list">${items.map(c=>
+      `<div class="cap-item" style="background:${col}10;border:1px solid ${col}28;color:${col}">${c}</div>`
+    ).join("")}</div>`;
+    if(vs){
+      content += `<div class="kpi-section"><div class="kpi-title">Domain KPIs</div>
+        <div class="kpi-list">${item.kpis.map(k=>`<div class="kpi-item">📊 ${k}</div>`).join("")}</div></div>`;
+    }
+  } else {
+    content = `<p class="detail-desc">${item.desc}</p>`;
+  }
+
+  panel.style.display = "block";
+  panel.style.borderColor = col+"40";
+  panel.style.borderLeftColor = col;
+  panel.innerHTML = `<div class="detail-header">
+    <div>
+      <div class="detail-type" style="color:${col}">${type}</div>
+      <div class="detail-name">${item.full||item.name.replace("\n"," ")}</div>
+      ${coe?`<div class="detail-sub">${item.head}</div>`:""}
+    </div>
+    <div class="detail-tabs">${tabs.map(t=>
+      `<button class="detail-tab" onclick="event.stopPropagation();currentTab='${t.k}';renderDetail();"
+        style="border:1px solid ${currentTab===t.k?col:"var(--dim)"};
+        background:${currentTab===t.k?col+"1A":"transparent"};
+        color:${currentTab===t.k?col:"var(--muted)"}">${t.l}</button>`
+    ).join("")}</div>
+  </div>${content}`;
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function renderMatrix(){
+  document.getElementById("matrixWrap").innerHTML = `<table>
+    <thead><tr><th>Responsibility</th>${MATRIX_HEADERS.map(h=>
+      `<th style="color:${h.c}">${h.l}</th>`
+    ).join("")}</tr></thead>
+    <tbody>${MATRIX.map((row,i)=>
+      `<tr>${row.map((cell,j)=>{
+        const owns = cell.startsWith("✦");
+        const bg = owns&&j>0?COL_COLORS[j-1].replace(")",",0.11)").replace("var(","color-mix(in srgb,"):"transparent";
+        return `<td style="color:${owns?"var(--heading)":"var(--muted)"};font-weight:${owns?700:400};background:${bg}">${cell}</td>`;
+      }).join("")}</tr>`
+    ).join("")}</tbody></table>`;
+}
+
+// Init
+(function(){
+  const saved = localStorage.getItem("theme")||"dark";
+  document.documentElement.setAttribute("data-theme",saved);
+  document.getElementById("themeBtn").textContent = saved==="light"?"☀️":"🌙";
+  renderCDO();renderCards();renderMatrix();
+})();
+</script>
+</body>
+</html>
